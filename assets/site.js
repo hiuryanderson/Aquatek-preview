@@ -1,0 +1,200 @@
+'use strict'
+;(() => {
+ const $=s=>document.querySelector(s)
+ const {page,base,ga}=document.documentElement.dataset
+ const search=new URLSearchParams(location.search)
+ // Preserve old Aquatek bookmarks on the new host.
+ if(page==='home' && location.origin===new URL(base).origin && search.has('p')){
+   const old={realizzazioni:'realizzazioni',contatti:'contatti',azienda:'azienda',piscine:search.get('idtipo')==='97'?'piscine-a-skimmer':search.get('idtipo')==='94'?'piscine-a-sfioro':'progettazione-piscine'}
+   if(Object.hasOwn(old,search.get('p'))){
+     const to=new URL(old[search.get('p')]+'/',base)
+     for(const k of ['utm_source','utm_medium','utm_campaign','utm_content']) if(search.has(k)) to.searchParams.set(k,search.get(k))
+     location.replace(to.href)
+     return
+   }
+ }
+ // Only allow known event names and page keys. No values from the contact form.
+ let enabled=false
+ function track(name){if(enabled)window.gtag('event',name,{page_key:page})}
+ if(ga){
+   const consent=$('#consent'),key='aq-stat-v1'
+   function enable(){
+     if(enabled)return
+     window.dataLayer=window.dataLayer||[]
+     window.gtag=function(){window.dataLayer.push(arguments)}
+     window.gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'})
+     window.gtag('js',new Date())
+     const clean=new URL(location.pathname,location.origin)
+     for(const key of ['utm_source','utm_medium','utm_campaign','utm_content']){
+       const v=search.get(key)
+       if(v&&/^[a-z0-9_-]{1,70}$/i.test(v))clean.searchParams.set(key,v)
+     }
+     let ref=''
+     try{ref=new URL(document.referrer).origin}catch{}
+     window.gtag('config',ga,{page_location:clean.href,page_referrer:ref,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_domain:'none',cookie_expires:15552000})
+     const t=document.createElement('script')
+     t.src='https://www.googletagmanager.com/gtag/js?id='+ga
+     t.async=true
+     document.head.append(t)
+     enabled=true
+   }
+   let pref
+   try{pref=JSON.parse(localStorage.getItem(key))}catch{}
+   if(pref?.until>Date.now()){if(pref.value==='yes')enable()}else consent.showModal()
+   document.querySelectorAll('[data-consent-open]').forEach(btn=>btn.onclick=()=>consent.showModal())
+   consent.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{
+     const value=btn.dataset.choice
+     try{localStorage.setItem(key,JSON.stringify({value,until:Date.now()+15552000000}))}catch{}
+     consent.close()
+     if(value==='yes')enable()
+     else if(enabled){
+       window['ga-disable-'+ga]=true
+       enabled=false
+       window.gtag('consent','update',{analytics_storage:'denied'})
+       for(const item of document.cookie.split(';')) {
+         const name=item.split('=')[0].trim()
+         if(name==='_ga'||name==='_ga_'+ga.slice(2))document.cookie=name+'=; Max-Age=0; Path=/; SameSite=Lax'
+       }
+       location.reload()
+     }
+   })
+ }
+ document.addEventListener('click',ev=>{
+   const el=ev.target.closest('[data-event]')
+   if(el)track(el.dataset.event)
+ })
+ const header=$('header'),toggle=$('#hamburger'),sub=$('.sub'),small=matchMedia('(max-width:920px)')
+ function headerState(){
+   header.classList.toggle('stuck',scrollY>48)
+   header.classList.toggle('clear',page==='home'&&scrollY<=48&&!header.classList.contains('open'))
+ }
+ function menu(open){
+   header.classList.toggle('open',open)
+   toggle.setAttribute('aria-expanded',String(open))
+   toggle.setAttribute('aria-label',open?'Chiudi menu':'Apri menu')
+   if(!open)sub.open=false
+   headerState()
+ }
+ headerState()
+ addEventListener('scroll',headerState,{passive:true})
+ toggle.onclick=()=>{const open=!header.classList.contains('open');menu(open);if(open)sub.querySelector('summary').focus()}
+ small.addEventListener('change',()=>menu(false))
+ document.addEventListener('click',e=>{
+   if(!sub.contains(e.target))sub.open=false
+   if(!header.contains(e.target))menu(false)
+ })
+ document.addEventListener('focusin',e=>{
+   if(!header.contains(e.target))menu(false)
+   else if(!sub.contains(e.target))sub.open=false
+ })
+ document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'){
+     if(sub.open){sub.open=false;sub.querySelector('summary').focus()}
+     else if(header.classList.contains('open')){menu(false);toggle.focus()}
+   }
+ })
+ const film=$('#film')
+ if(film){
+   const cuts=[0,3.25,5.75,8,11.5,13.25]
+   const pause=$('#pause'),progress=$('.progress span'),counter=$('#current')
+   const reduce=matchMedia('(prefers-reduced-motion:reduce)')
+   const portrait=matchMedia('(max-aspect-ratio: 4/5)')
+   let wanted=!reduce.matches&&!navigator.connection?.saveData,visible=true,raf=0,chapter=0,pending=null
+   function load(){
+     if(!film.getAttribute('src')){
+       film.muted=true
+       film.preload='auto'
+       film.src=film.dataset.folder+(portrait.matches?'verticale':'panorama')+'.mp4'
+     }
+   }
+   function draw(){
+     const time=film.currentTime
+     chapter=cuts.filter(n=>time>=n).length-1
+     counter.textContent=String(chapter+1).padStart(2,'0')
+     progress.style.transform='scaleX('+Math.min(time/16.25,1)+')'
+   }
+   function tick(){draw();if(!film.paused)raf=requestAnimationFrame(tick)}
+   function state(){
+     const playing=!film.paused
+     pause.classList.toggle('playing',playing)
+     pause.setAttribute('aria-label',playing?'Pausa video':'Riproduci video')
+     cancelAnimationFrame(raf)
+     if(playing)tick()
+   }
+   function run(){
+     if(wanted&&visible&&!document.hidden){
+       load()
+       film.play().catch(e=>{if(e.name!=='AbortError'){wanted=false;state()}})
+     }else film.pause()
+   }
+   film.onplaying=()=>{film.classList.add('ready');state()}
+   film.onpause=state
+   film.onloadedmetadata=()=>{if(pending!==null){film.currentTime=pending;pending=null}}
+   film.onseeked=()=>{film.classList.add('ready');draw()}
+   film.onerror=()=>{film.classList.remove('ready');$('.controls').hidden=$('.arrows').hidden=true}
+   function jump(by){
+     const n=(chapter+cuts.length+by)%cuts.length
+     load()
+     const t=cuts[n]+.05
+     if(film.readyState>=1)film.currentTime=t
+     else pending=t
+     chapter=n
+   }
+   $('#prev').onclick=()=>jump(-1)
+   $('#next').onclick=()=>jump(1)
+   pause.onclick=()=>{wanted=film.paused;run()}
+   reduce.addEventListener('change',()=>{wanted=!reduce.matches;run()})
+   portrait.addEventListener('change',()=>{
+     if(!film.getAttribute('src'))return
+     pending=film.currentTime
+     film.removeAttribute('src')
+     film.classList.remove('ready')
+     load();run()
+   })
+   $('.controls').hidden=$('.arrows').hidden=false
+   document.addEventListener('visibilitychange',run)
+   new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;run()},{threshold:0}).observe(film)
+   run()
+ }
+ const viewer=$('#viewer')
+ if(viewer){
+   for(const btn of document.querySelectorAll('[data-zoom]')){
+     btn.onclick=()=>{
+       const image=viewer.querySelector('img')
+       image.alt=btn.querySelector('img').alt
+       image.src=btn.dataset.zoom
+       viewer.showModal()
+     }
+   }
+   viewer.onclick=e=>{if(e.target===viewer)viewer.close()}
+ }
+ const form=$('#request')
+ if(form){
+   form.hidden=false
+   const from=search.get('progetto')
+   if(from==='ristrutturazione')form.elements.interesse[1].checked=true
+   if(from==='consulenza')form.elements.interesse[2].checked=true
+   const fields=$('#fields'),draft=$('#draft'),output=$('#draft pre'),status=$('#draft [role=status]')
+   form.addEventListener('input',()=>track('quote_start'),{once:true})
+   form.addEventListener('submit',event=>{
+     event.preventDefault()
+     if(!form.reportValidity())return
+     const values=new FormData(form)
+     const val=k=>values.get(k).trim()
+     const title='Richiesta di preventivo · '+val('interesse')+' · '+val('comune')
+     const body=['Buongiorno Aquatek,','sono '+val('nome')+' e vorrei un preventivo gratuito.','','Progetto: '+val('interesse'),'Comune: '+val('comune'),val('telefono')?'Telefono: '+val('telefono'):null,val('idea')?'\n'+val('idea'):null,'','Grazie,',val('nome')].filter(t=>t!==null).join('\r\n')
+     output.textContent=body
+     $('#send').href=$('.direct a[href^="mailto:"]').href+'?subject='+encodeURIComponent(title)+'&body='+encodeURIComponent(body)
+     fields.hidden=true;draft.hidden=false
+     $('#draft h2').focus({preventScroll:true})
+     draft.scrollIntoView({block:'start'})
+     track('quote_draft')
+   })
+   $('#edit').onclick=()=>{draft.hidden=true;fields.hidden=false;status.textContent='';form.querySelector(':checked').focus()}
+   $('#copy').onclick=async()=>{
+     try{await navigator.clipboard.writeText(output.textContent);status.textContent='Testo copiato. Incollalo nella tua e-mail a info@aquatek.it.';track('quote_copy')}
+     catch{const r=document.createRange();r.selectNodeContents(output);getSelection().removeAllRanges();getSelection().addRange(r);status.textContent='Copia il testo selezionato e incollalo nella tua e-mail.'}
+   }
+ }
+})()
+
