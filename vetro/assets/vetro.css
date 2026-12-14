@@ -1,0 +1,142 @@
+/* Aquatek · Vetro
+   La pellicola occupa anche la fascia dietro il menu. Il resto di Onda mantiene
+   gli stessi riferimenti di altezza, anche sui telefoni in orizzontale. */
+:root{
+ --bordo:clamp(18px,3.1vw,84px);
+ --aria:clamp(15px,2.55svh,34px);
+ --angolo:12px;
+ --vetro:rgba(244,251,255,.78);
+ --riflesso:linear-gradient(112deg,#ffffff65 0%,#ecfaff30 30%,#ffffff45 62%,#c9ebff22 81%,#ffffff5c);
+ --passo:.38s cubic-bezier(.22,.62,.25,1);
+}
+body.home .hero{overflow:visible;clip-path:inset(calc(-1 * var(--top)) 0 0)}
+body.home .hero picture,body.home .hero video,body.home .hero:before{
+ top:calc(-1 * var(--top));height:calc(100% + var(--top))
+}
+body:not(.home) main{
+ background:linear-gradient(174deg,#d7eaf6 0,transparent 64%) 0 0/100% calc(var(--top)*2.3) no-repeat;
+ padding-top:calc(var(--top) + var(--aria))
+}
+header,header.clear,header.open,header.stuck,body:not(.home) header:not(.stuck){
+ inset:var(--aria) var(--bordo) auto;
+ background:var(--riflesso),var(--vetro);
+ box-shadow:0 10px 36px #00244918,0 2px 8px #0024490b,inset 0 0 0 1px #ffffff92,inset 0 1px 0 #ffffffcf;
+ border-radius:var(--angolo);
+ color:var(--ink);
+ transition:top var(--passo),background-color var(--passo),box-shadow var(--passo);
+}
+header.clear{--vetro:rgba(244,251,255,.48)}
+header.stuck{
+ top:clamp(8px,1.35svh,16px);
+ --vetro:rgba(235,246,253,.69);
+ box-shadow:0 7px 25px #00264918,0 1px 4px #002a5615,inset 0 0 0 1px #ffffffb0;
+}
+header.open{--vetro:rgba(244,250,255,.94)}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ header{
+   -webkit-backdrop-filter:blur(13px) saturate(135%) brightness(110%);
+   backdrop-filter:blur(13px) saturate(135%) brightness(110%);
+ }
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ header.clear{--vetro:rgba(241,250,255,.83)}
+}
+header:before{
+ content:"";position:absolute;inset:auto 5% 0;height:1px;pointer-events:none;
+ background:linear-gradient(90deg,transparent,#efffffcc 15%,transparent 35%,#87d6faad 65%,#ffffffcf 83%,transparent);
+}
+header .top-inner{
+ margin-inline:calc(var(--edge) - var(--bordo));
+ --barra:calc(var(--top) - 7px);
+ height:var(--barra)
+}
+header.stuck .top-inner{--barra:78px;height:var(--barra)}
+header .logo{flex-shrink:0}
+header .quick .outline{
+ background:linear-gradient(120deg,#003e72,#022d5a 72%);
+ color:#fff;border:0;border-radius:6px;box-shadow:0 3px 9px #0023441a,inset 0 0 0 1px #00346773;
+ transition:background-color .28s,box-shadow .28s,transform .28s
+}
+header .quick .outline:hover,header .quick .outline:focus-visible{
+ background:#00518c;box-shadow:0 4px 16px #00356638;transform:translateY(-1px)
+}
+header nav{color:#00254a}
+header nav>a,header .sub summary{letter-spacing:.005em}
+header .sub[open] summary:after{transform:scaleX(1)}
+@media(min-width:921px){
+ header .sub div{
+  top:calc(50% + var(--barra)/2 + 7px);background:linear-gradient(130deg,#fffffff9,#eaf6fff7);
+  transition:top var(--passo);
+  border:1px solid #ffffffce;border-radius:8px;box-shadow:0 10px 42px #00294b26
+ }
+ header .sub a:hover{text-decoration:none;color:#0069ad}
+}
+@media(max-width:1150px){
+ :root{--bordo:2.4vw}
+ header .top-inner{margin-inline:2vw}
+}
+@media(max-width:920px){
+ :root{--bordo:2.5vw;--aria:16px;--angolo:10px}
+ header .top-inner{margin-inline:calc(var(--edge) - var(--bordo));height:78px}
+ header.stuck .top-inner{height:71px}
+ header.open nav{
+  inset:calc(100% + 7px) 0 auto;
+  max-height:calc(100dvh - var(--top) - var(--aria) - 25px);
+  border-radius:var(--angolo);
+  background:linear-gradient(128deg,#fff,#ecf7fffa);
+  border:1px solid #ffffffc9;
+  box-shadow:0 10px 40px #00244e35;
+  overscroll-behavior:contain
+ }
+}
+@media(max-width:700px){
+ :root{--bordo:clamp(10px,3vw,18px);--aria:13px}
+ header .top-inner{height:68px;margin-inline:clamp(12px,3.4vw,21px);gap:10px}
+ header.stuck .top-inner{height:62px}
+ header .quick .outline{min-height:38px}
+ .territorio{top:calc(clamp(24px,4.4svh,50px) + 5px)}
+}
+@media(max-width:455px){
+ header .quick .outline svg{display:none}
+ header .quick{gap:5px}
+ header .top-inner{gap:9px}
+ header .logo{width:42vw}
+}
+@media(max-width:365px){
+ :root{--bordo:9px;--aria:10px}
+ header .top-inner{margin-inline:10px;gap:6px;height:61px}
+ header .logo,header.stuck .logo{width:41vw}
+ header .quick .outline{padding-inline:8px}
+ header .quick{gap:3px}
+}
+@media(max-height:730px) and (min-width:701px){
+ :root{--aria:14px}
+ header .top-inner,header.stuck .top-inner{--barra:74px;height:var(--barra)}
+}
+@media(max-height:630px) and (orientation:portrait) and (max-width:500px){
+ :root{--aria:9px}
+ header .top-inner,header.stuck .top-inner{height:60px}
+ .territorio{top:18px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ :root{--aria:7px;--bordo:2vw;--angolo:8px}
+ header .top-inner,header.stuck .top-inner{--barra:54px;height:var(--barra)}
+ header .quick .outline{min-height:36px;padding-block:8px}
+ header .logo,header.stuck .logo{width:min(38vw,151px)}
+ header.stuck{top:6px}
+}
+@media(prefers-reduced-transparency:reduce){
+ @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  header.clear{--vetro:rgba(244,251,255,.58)}
+  header.stuck{--vetro:rgba(235,246,253,.79)}
+ }
+}
+@media(forced-colors:active){
+ header,header.clear,header.stuck,header.open,body:not(.home) header:not(.stuck){
+  background:#f5faff;-webkit-backdrop-filter:none;backdrop-filter:none
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ header,header *,header *:before,header *:after{transition:none!important}
+}
+@media print{body:not(.home) main{background:none;padding-top:0}}
