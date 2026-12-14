@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Originale, Onda e Vetro · Confronto delle proposte Aquatek</title>
+<title>Originale, Onda, Vetro e Riva · Confronto delle proposte Aquatek</title>
 <meta name="robots" content="noindex,nofollow">
-<link rel="icon" href="../vetro/assets/icona.svg" type="image/svg+xml">
+<link rel="icon" href="../riva/assets/icona.svg" type="image/svg+xml">
 <style>
 *{box-sizing:border-box}
 @font-face{font-family:AQ;src:url(../assets/fonts/testo.woff2) format("woff2");font-display:swap}
@@ -31,17 +31,20 @@ h2{display:none}
 iframe{display:block;width:100%;min-height:0;border:0;flex:1;background:white}
 @media(min-width:1041px){
  div{position:absolute;left:50%;transform:translateX(-50%)}
- main.trio{display:flex;gap:clamp(8px,1.85vw,45px);padding-inline:12px;justify-content:center;padding-bottom:24px}
- .trio section{position:static;width:min(390px,30.75vw);visibility:visible}
- .trio h2{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:600;margin:18px 0 12px}
- .trio a{font-size:12px;color:#005b9b}
- .trio iframe{box-shadow:0 8px 30px #00325a1c;border-radius:13px}
- body:has(.trio) nav>a{visibility:hidden}
+ main.quad{display:flex;gap:clamp(10px,1.25vw,28px);padding-inline:12px;justify-content:center;padding-bottom:24px}
+ .quad section{position:static;flex:1;max-width:390px;min-width:0;visibility:visible}
+ .quad h2{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:600;margin:18px 0 12px}
+ .quad a{font-size:12px;color:#005b9b}
+ .quad iframe{box-shadow:0 8px 30px #00325a1c;border-radius:0}
+ body:has(.quad) nav>a{visibility:hidden}
 }
-@media(max-width:1040px){#trio{display:none}}
+@media(min-width:1041px) and (max-width:1199px){.quad iframe{zoom:.73}}
+@media(min-width:1200px) and (max-width:1375px){.quad iframe{zoom:.85}}
+@media(max-width:1040px){#quad{display:none}}
 @media(max-width:770px){b{display:none}nav{min-height:52px;padding:7px 12px}button{padding:0 12px;gap:6px}a,button{font-size:13px}a{gap:5px}}
-@media(max-width:462px){nav{padding:7px 10px;gap:4px}button{gap:4px;padding:0 7px}div{gap:1px}span{font-size:10px}a,button{font-size:12px}}
-@media(max-width:385px){span{display:none}button{padding-inline:7px}nav{padding-inline:6px}a{gap:2px}a svg{width:14px}}
+@media(max-width:570px){nav{padding:7px 10px;gap:4px}button{gap:4px;padding:0 7px}div{gap:1px}span{font-size:10px}a,button{font-size:12px}}
+@media(max-width:440px){span{display:none}button{padding-inline:7px}nav{padding-inline:6px}a{gap:2px}a svg{width:14px}}
+@media(max-width:365px){button{padding-inline:5px}nav{gap:3px}a{font-size:11px}}
 </style>
 </head>
 <body>
@@ -50,26 +53,28 @@ iframe{display:block;width:100%;min-height:0;border:0;flex:1;background:white}
 <div>
 <button data-pick="a" aria-pressed="false"><span>01</span> Originale</button>
 <button data-pick="b" aria-pressed="false"><span>02</span> Onda</button>
-<button data-pick="c" aria-pressed="true"><span>03</span> Vetro</button>
-<button id="trio" aria-pressed="false"><svg width="20" height="17" viewBox="0 0 20 17" stroke="currentColor" fill="none" stroke-width="1.3" aria-hidden="true"><rect x="1" y="1" width="7" height="15" rx="1.5"/><rect x="12" y="1" width="7" height="15" rx="1.5"/></svg>Mobile</button>
+<button data-pick="c" aria-pressed="false"><span>03</span> Vetro</button>
+<button data-pick="d" aria-pressed="true"><span>04</span> Riva</button>
+<button id="quad" aria-pressed="false"><svg width="20" height="17" viewBox="0 0 20 17" stroke="currentColor" fill="none" stroke-width="1.3" aria-hidden="true"><rect x="1" y="1" width="7" height="15" rx="1.5"/><rect x="12" y="1" width="7" height="15" rx="1.5"/></svg>Mobile</button>
 </div>
-<a href="../vetro/?film=1" id="open">Apri sito <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+<a href="../riva/?film=1" id="open">Apri sito <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
 </nav>
 <main>
 <section id="a" inert><h2>01 · Originale <a href="../?film=1">Apri sito ↗</a></h2><iframe title="Aquatek · Originale" src="../" allow="autoplay"></iframe></section>
 <section id="b" inert><h2>02 · Onda <a href="../onda/?film=1">Apri sito ↗</a></h2><iframe title="Aquatek · Onda" src="../onda/" allow="autoplay"></iframe></section>
-<section id="c" class="active"><h2>03 · Vetro <a href="../vetro/?film=1">Apri sito ↗</a></h2><iframe title="Aquatek · Vetro" src="../vetro/" allow="autoplay"></iframe></section>
+<section id="c" inert><h2>03 · Vetro <a href="../vetro/?film=1">Apri sito ↗</a></h2><iframe title="Aquatek · Vetro" src="../vetro/" allow="autoplay"></iframe></section>
+<section id="d" class="active"><h2>04 · Riva <a href="../riva/?film=1">Apri sito ↗</a></h2><iframe title="Aquatek · Riva" src="../riva/" allow="autoplay"></iframe></section>
 </main>
 <script>
 const $=s=>document.querySelector(s), parts=[...document.querySelectorAll('section')],buttons=[...document.querySelectorAll('button')]
 const mobile=matchMedia('(max-width:1040px)')
-let now='c'
+let now='d'
 function refresh(){
-  const trio=$('main').classList.contains('trio')
+  const quad=$('main').classList.contains('quad')
   for(const el of parts){
     const isActive=el.id===now
     el.classList.toggle('active',isActive)
-    el.inert=!isActive&&!trio
+    el.inert=!isActive&&!quad
     const frame=el.querySelector('iframe'),doc=frame.contentDocument
     if(!doc?.body||doc.URL==='about:blank')continue
     const v=doc.querySelector('video')
@@ -79,7 +84,7 @@ function refresh(){
     el.querySelector('a').href=link.href
     if(isActive)$('#open').href=link.href
   }
-  for(const button of buttons)button.setAttribute('aria-pressed',String(trio?button.id==='trio':button.dataset.pick===now))
+  for(const button of buttons)button.setAttribute('aria-pressed',String(quad?button.id==='quad':button.dataset.pick===now))
 }
 for(const el of parts){
  const frame=el.querySelector('iframe')
@@ -93,7 +98,7 @@ for(const el of parts){
  })
 }
 function choose(id){
-  const compare=$('main').classList.contains('trio')
+  const compare=$('main').classList.contains('quad')
   const from=$('#'+now+' iframe').contentDocument,to=$('#'+id+' iframe').contentDocument
   if(!compare&&id!==now&&from?.body?.matches('.home')&&to?.body?.matches('.home')){
     const blocks=doc=>[...doc.querySelectorAll('main>section,footer')]
@@ -106,11 +111,11 @@ function choose(id){
     }
   }
   now=id
-  $('main').classList.remove('trio')
+  $('main').classList.remove('quad')
   refresh()
 }
 for(const button of buttons)button.addEventListener('click',()=>{
- if(button.id==='trio'){$('main').classList.toggle('trio');refresh()}
+ if(button.id==='quad'){$('main').classList.toggle('quad');refresh()}
  else choose(button.dataset.pick)
 })
 mobile.addEventListener('change',()=>{if(mobile.matches)choose(now)})

@@ -1,0 +1,131 @@
+/* Aquatek · Riva
+   La pellicola occupa anche la fascia dietro il menu. Il resto di Onda mantiene
+   gli stessi riferimenti di altezza, anche sui telefoni in orizzontale. */
+:root{
+ --vetro:rgba(244,251,255,.78);
+ --riflesso:linear-gradient(112deg,#ffffff65 0%,#ecfaff30 30%,#ffffff45 62%,#c9ebff22 81%,#ffffff5c);
+ --passo:.38s cubic-bezier(.22,.62,.25,1);
+}
+body.home .hero{overflow:visible;clip-path:inset(calc(-1 * var(--top)) 0 0)}
+body.home .hero picture,body.home .hero video,body.home .hero:before{
+ top:calc(-1 * var(--top));height:calc(100% + var(--top))
+}
+body:not(.home) main{
+ background:linear-gradient(174deg,#d7eaf6 0,transparent 64%) 0 0/100% calc(var(--top)*2.3) no-repeat;
+ padding-top:var(--top)
+}
+header,header.clear,header.open,header.stuck,body:not(.home) header:not(.stuck){
+ position:fixed;inset:0 0 auto;width:100%;border-radius:0;
+ background:none;box-shadow:none;color:var(--ink);
+}
+header.clear{--vetro:rgba(244,251,255,.48)}
+header.stuck{--vetro:rgba(235,246,253,.69)}
+header.open{--vetro:rgba(244,250,255,.94)}
+/* Si ritaglia solo la superficie. I menu restano fuori dal tracciato SVG. */
+header .lastra,header .profilo{
+ position:absolute;inset:0 0 auto;width:100%;height:107%;
+ display:block;pointer-events:none
+}
+header .lastra{
+ background:var(--riflesso),var(--vetro);
+ transition:background-color var(--passo)
+}
+header .profilo{opacity:.68}
+header.stuck .profilo,body:not(.home) .profilo{opacity:.54}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ header .lastra{
+  -webkit-backdrop-filter:blur(13px) saturate(135%) brightness(110%);
+  backdrop-filter:blur(13px) saturate(135%) brightness(110%)
+ }
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ header.clear{--vetro:rgba(241,250,255,.83)}
+}
+header .top-inner{
+ position:relative;--barra:var(--top);
+ margin-inline:var(--edge);height:var(--barra)
+}
+header.stuck .top-inner{--barra:80px;height:var(--barra)}
+header .logo{flex-shrink:0}
+header .quick .outline{
+ background:linear-gradient(120deg,#003e72,#022d5a 72%);
+ color:#fff;border:0;border-radius:2px;box-shadow:0 3px 9px #0023441a,inset 0 0 0 1px #00346773;
+ transition:background-color .28s,box-shadow .28s,transform .28s
+}
+header .quick .outline:hover,header .quick .outline:focus-visible{
+ background:#00518c;box-shadow:0 4px 16px #00356638;transform:translateY(-1px)
+}
+header nav{color:#00254a}
+header nav>a,header .sub summary{letter-spacing:.005em}
+header .sub[open] summary:after{transform:scaleX(1)}
+@media(min-width:921px){
+ header .sub div{
+  top:calc(50% + var(--barra)/2 + 7px);background:linear-gradient(130deg,#fffffff9,#eaf6fff7);
+  transition:top var(--passo);
+  border:1px solid #ffffffce;border-radius:0;box-shadow:0 10px 36px #00294b21
+ }
+ header .sub a:hover{text-decoration:none;color:#0069ad}
+}
+@media(max-width:1150px){
+ header .top-inner{margin-inline:4.4vw}
+}
+@media(max-width:920px){
+ header .top-inner{margin-inline:var(--edge);height:var(--top)}
+ header.stuck .top-inner{height:72px}
+ header.open .lastra{height:100%;clip-path:none!important}
+ header.open .profilo{display:none}
+ header.open .top-inner{position:static}
+ header.open .logo,header.open .quick{position:relative}
+ header.open nav{
+  inset:100% 0 auto;
+  max-height:calc(100dvh - var(--top));border:0;
+  border-top:1px solid #b4d9ef90;border-radius:0;
+  background:linear-gradient(128deg,#fff,#ecf7fffa);
+  box-shadow:0 10px 26px #00244e26;
+  overscroll-behavior:contain
+ }
+}
+@media(max-width:700px){
+ header .top-inner{height:72px;margin-inline:var(--edge);gap:10px}
+ header.stuck .top-inner{height:64px}
+ header .quick .outline{min-height:38px}
+}
+@media(max-width:455px){
+ header .quick .outline svg{display:none}
+ header .quick{gap:5px}
+ header .top-inner{margin-inline:5.5vw;gap:9px}
+ header .logo{width:42vw}
+}
+@media(max-width:365px){
+ header .top-inner{gap:6px;height:65px}
+ header .logo,header.stuck .logo{width:41vw}
+ header .quick .outline{padding-inline:8px}
+ header .quick{gap:3px}
+}
+@media(max-height:730px) and (min-width:701px){
+ header .top-inner,header.stuck .top-inner{--barra:74px;height:var(--barra)}
+}
+@media(max-height:630px) and (orientation:portrait) and (max-width:500px){
+ header .top-inner,header.stuck .top-inner{height:60px}
+ .territorio{top:18px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ header .top-inner,header.stuck .top-inner{--barra:54px;height:var(--barra)}
+ header .quick .outline{min-height:36px;padding-block:8px}
+ header .logo,header.stuck .logo{width:min(38vw,151px)}
+}
+@media(prefers-reduced-transparency:reduce){
+ @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  header.clear{--vetro:rgba(244,251,255,.58)}
+  header.stuck{--vetro:rgba(235,246,253,.79)}
+ }
+}
+@media(forced-colors:active){
+ header .lastra{
+  background:Canvas;-webkit-backdrop-filter:none;backdrop-filter:none
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ header,header *,header *:before,header *:after{transition:none!important}
+}
+@media print{body:not(.home) main{background:none;padding-top:0}}
