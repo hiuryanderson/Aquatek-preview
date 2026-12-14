@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 265" preserveAspectRatio="none" fill="none">
+<defs>
+<linearGradient id="traccia"><stop stop-color="#00aeef" stop-opacity=".03"/><stop offset=".4" stop-color="#00aeef" stop-opacity=".68"/><stop offset=".65" stop-color="#50dafa" stop-opacity=".95"/><stop offset="1" stop-color="#007edb" stop-opacity=".5"/></linearGradient>
+</defs>
+<g stroke="url(#traccia)" stroke-width="1.3">
+<path d="M-30 12C445 285 780 356 1102 150S1428 42 1525 74"/>
+<path d="M-30 21C445 274 780 348 1102 142S1428 48 1525 84"/>
+<path d="M-30 30C445 263 780 340 1102 134S1428 54 1525 94"/>
+<path d="M-30 39C445 252 780 332 1102 126S1428 60 1525 104"/>
+<path d="M-30 48C445 241 780 324 1102 118S1428 66 1525 114"/>
+<path d="M-30 57C445 230 780 316 1102 110S1428 72 1525 124"/>
+<path d="M-30 66C445 219 780 308 1102 102S1428 78 1525 134"/>
+<path d="M-30 75C445 208 780 300 1102 94S1428 84 1525 144"/>
+<path d="M-30 84C445 197 780 292 1102 86S1428 90 1525 154"/>
+</g>
+</svg>
