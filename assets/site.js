@@ -99,7 +99,8 @@
    const pause=$('#pause'),progress=$('.progress span'),counter=$('#current')
    const reduce=matchMedia('(prefers-reduced-motion:reduce)')
    const portrait=matchMedia('(max-aspect-ratio: 4/5)')
-   let wanted=!reduce.matches&&!navigator.connection?.saveData,visible=true,raf=0,chapter=0,pending=null
+   const presentation=search.get('film')==='1'
+   let wanted=presentation||(!reduce.matches&&!navigator.connection?.saveData),visible=true,raf=0,chapter=0,pending=null
    function load(){
      if(!film.getAttribute('src')){
        film.muted=true
