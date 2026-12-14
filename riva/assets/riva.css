@@ -57,14 +57,57 @@ header .quick .outline:hover,header .quick .outline:focus-visible{
 }
 header nav{color:#00254a}
 header nav>a,header .sub summary{letter-spacing:.005em}
-header .sub[open] summary:after{transform:scaleX(1)}
+/* La selezione è un accento breve. Il filetto tra le voci è più lungo e tenue. */
+header nav>a,header .sub a,header .sub summary,header .nav-mobile>a:first-child{position:relative}
+header nav>a:after,header .sub summary:after,header .nav-mobile>a:first-child:after{
+ content:"";position:absolute;inset:auto auto 3px 0;
+ width:42px;height:6px;border:0;pointer-events:none;
+ background:url(segno-menu.svg) center/100% 100% no-repeat;
+ transform:scaleX(.65);transform-origin:left;opacity:0;
+ transition:opacity .2s,transform .25s
+}
+header nav>a[aria-current]:after,
+header .sub:is([open],.area-attiva) summary:after,
+header .nav-mobile>a[aria-current]:after{transform:scaleX(1);opacity:.92}
+@media(min-width:921px) and (hover:hover){
+ header nav>a:not([aria-current]):hover:after,
+ header .sub:not([open],.area-attiva) summary:hover:after{transform:scaleX(.87);opacity:.55}
+}
+header .sub a+a{border:0}
+header .sub a+a:before{
+ content:"";position:absolute;left:0;right:0;top:-3px;
+ height:6px;background:url(linea-menu.svg) center/100% 100% no-repeat;
+ opacity:.43;pointer-events:none
+}
+header .sub a:hover{text-decoration:none}
+header .sub a[aria-current]{color:#005b98;font-weight:600}
+header .sub a[aria-current]:after{
+ content:"";display:inline-block;vertical-align:middle;
+ margin-left:12px;width:30px;height:5px;
+ background:url(segno-menu.svg) center/100% 100% no-repeat
+}
+/* Il bordo del pannello ha la stessa curva della barra. */
+@supports ((mask-image:linear-gradient(black,black)) or (-webkit-mask-image:linear-gradient(black,black))){
+ header.open nav,header .sub div{
+  --taglio:linear-gradient(#000,#000) top/100% calc(100% - var(--onda,10px) + 1px) no-repeat,
+    url(onda-menu.svg) bottom/100% var(--onda,10px) no-repeat;
+  -webkit-mask:var(--taglio);mask:var(--taglio)
+ }
+}
 @media(min-width:921px){
+ header nav>a:after,header .sub summary:after{left:50%;margin-left:-21px;transform-origin:center}
+ header .sub[open]{filter:drop-shadow(0 8px 18px #00294b21)}
  header .sub div{
-  top:calc(50% + var(--barra)/2 + 7px);background:linear-gradient(130deg,#fffffff9,#eaf6fff7);
+  top:calc(50% + var(--barra)/2 + 7px);background:linear-gradient(130deg,#fffffffc,#eaf6fffa);
   transition:top var(--passo);
-  border:1px solid #ffffffce;border-radius:0;box-shadow:0 10px 36px #00294b21
+  border:0;border-radius:0;box-shadow:none;padding-bottom:19px
  }
  header .sub a:hover{text-decoration:none;color:#0069ad}
+ header .quick .outline[aria-current]{position:relative}
+ header .quick .outline[aria-current]:after{
+  content:"";position:absolute;left:50%;bottom:5px;transform:translateX(-50%);
+  width:31px;height:5px;background:url(segno-menu.svg) center/100% 100% no-repeat;filter:brightness(2)
+ }
 }
 @media(max-width:1150px){
  header .top-inner{margin-inline:4.4vw}
@@ -72,18 +115,53 @@ header .sub[open] summary:after{transform:scaleX(1)}
 @media(max-width:920px){
  header .top-inner{margin-inline:var(--edge);height:var(--top)}
  header.stuck .top-inner{height:72px}
- header.open .lastra{height:100%;clip-path:none!important}
- header.open .profilo{display:none}
+ /* La barra rimane davanti al pannello e conserva il profilo quando è aperta. */
+ header.open .lastra{z-index:1}
+ header.open .profilo,body:not(.home) header.open .profilo{z-index:2;opacity:1}
  header.open .top-inner{position:static}
- header.open .logo,header.open .quick{position:relative}
+ header.open .logo,header.open .quick{position:relative;z-index:3}
  header.open nav{
-  inset:100% 0 auto;
-  max-height:calc(100dvh - var(--top));border:0;
-  border-top:1px solid #b4d9ef90;border-radius:0;
-  background:linear-gradient(128deg,#fff,#ecf7fffa);
-  box-shadow:0 10px 26px #00244e26;
-  overscroll-behavior:contain
+  --onda:12px;inset:calc(100% - 9px) 0 auto;
+  max-height:calc(100vh - var(--top) + 9px);
+  max-height:calc(100dvh - var(--top) + 9px);
+  padding:27px var(--edge) 38px;border:0;border-radius:0;
+  background:linear-gradient(170deg,#e5f4fd 0%,#f8fcff 14%,#fff 52%,#ecf7ff 100%);
+  box-shadow:none;overscroll-behavior:contain;scroll-padding:26px 0 36px;
+  font-size:clamp(28px,7.9vw,34px)
  }
+ header.open .sub div{border:0;padding:1px 0 10px 13px;mask:none;-webkit-mask:none}
+ header.open .sub a{padding-block:10px;font-size:15px}
+ header.open .sub a+a:before{opacity:.32}
+ header.open .nav-mobile{margin-top:0;gap:14px}
+ header.open .nav-mobile>a:first-child{padding-block:12px}
+ header.open nav>a:before,header.open .nav-mobile>a:first-child:before{
+  content:"";position:absolute;left:0;right:0;top:-3px;
+  height:6px;background:url(linea-menu.svg) center/100% 100% no-repeat;
+  opacity:.33;pointer-events:none
+ }
+ header.open nav>a:after,header.open .sub summary:after,header.open .nav-mobile>a:first-child:after{
+  bottom:7px;width:40px;height:5px
+ }
+ header.open .sub a[aria-current]:after{position:absolute;right:0;top:calc(50% - 2px)}
+ header.open .sub a[aria-current]{padding-right:38px}
+ /* Tre tratti, con l'ultimo più corto. Da aperto si trasformano in una X. */
+ #hamburger{gap:0;position:relative;display:flex;flex-direction:column;
+   align-items:flex-end;justify-content:center;padding:0 9px 0 0}
+ #hamburger i{
+   height:2px;width:25px;flex:none;margin:2.5px 0;border-radius:1px;
+   background:#022d5a;transform-origin:center;
+   transition:transform .26s,opacity .2s,width .2s
+ }
+ #hamburger i:last-child{width:19px;background:#006aab}
+ header.open #hamburger i:first-child{transform:translateY(7px) rotate(45deg)}
+ header.open #hamburger i:nth-child(2){opacity:0;transform:scaleX(.1)}
+ header.open #hamburger i:last-child{width:25px;transform:translateY(-7px) rotate(-45deg);background:#022d5a}
+}
+@media(max-width:920px) and (max-height:660px){
+ header.open nav{font-size:26px;padding-top:22px;padding-bottom:31px}
+ header.open nav>a,header.open .sub summary,header.open .nav-mobile>a:first-child{padding-block:10px}
+ header.open .sub a{padding-block:9px}
+ header.open nav>a:after,header.open .sub summary:after,header.open .nav-mobile>a:first-child:after{bottom:5px}
 }
 @media(max-width:700px){
  header .top-inner{height:72px;margin-inline:var(--edge);gap:10px}
