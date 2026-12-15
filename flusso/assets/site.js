@@ -185,33 +185,82 @@
    }
    viewer.onclick=e=>{if(e.target===viewer)viewer.close()}
  }
- const form=$('#request')
- if(form){
-   form.hidden=false
-   const from=search.get('progetto')
-   if(from==='ristrutturazione')form.elements.interesse[1].checked=true
-   if(from==='consulenza')form.elements.interesse[2].checked=true
-   const fields=$('#fields'),draft=$('#draft'),output=$('#draft pre'),status=$('#draft [role=status]')
-   form.addEventListener('input',()=>track('quote_start'),{once:true})
-   form.addEventListener('submit',event=>{
-     event.preventDefault()
-     if(!form.reportValidity())return
-     const values=new FormData(form)
-     const val=k=>values.get(k).trim()
-     const title='Richiesta di preventivo · '+val('interesse')+' · '+val('comune')
-     const body=['Buongiorno Aquatek,','sono '+val('nome')+' e vorrei un preventivo gratuito.','','Progetto: '+val('interesse'),'Comune: '+val('comune'),val('telefono')?'Telefono: '+val('telefono'):null,val('idea')?'\n'+val('idea'):null,'','Grazie,',val('nome')].filter(t=>t!==null).join('\r\n')
-     output.textContent=body
-     $('#send').href=$('.direct a[href^="mailto:"]').href+'?subject='+encodeURIComponent(title)+'&body='+encodeURIComponent(body)
-     fields.hidden=true;draft.hidden=false
-     $('#draft h2').focus({preventScroll:true})
-     draft.scrollIntoView({block:'start'})
-     track('quote_draft')
-   })
-   $('#edit').onclick=()=>{draft.hidden=true;fields.hidden=false;status.textContent='';form.querySelector(':checked').focus()}
-   $('#copy').onclick=async()=>{
-     try{await navigator.clipboard.writeText(output.textContent);status.textContent='Testo copiato. Incollalo nella tua e-mail a info@aquatek.it.';track('quote_copy')}
-     catch{const r=document.createRange();r.selectNodeContents(output);getSelection().removeAllRanges();getSelection().addRange(r);status.textContent='Copia il testo selezionato e incollalo nella tua e-mail.'}
+;(function richiesteOnline(track,search){
+ const f=document.querySelector('#request')
+ if(!f)return
+ f.hidden=false
+ const submit=f.querySelector('[type=submit]'),status=f.querySelector('#esito'),copy=f.querySelector('#copia-richiesta')
+ const phone=f.elements.telefono,available=f.dataset.attivo==='si'
+ const service=new Map([['ristrutturazione','Ristrutturazione'],['consulenza','Consulenza']]).get(search.get('progetto'))||'Piscina'
+ let busy=false,uncertain=false
+ const notify=(s,warn=false)=>{status.textContent=s;status.classList.toggle('avviso',warn)}
+ if(!available)notify('Copia la richiesta e inviala a info@aquatek.it. Se preferisci, chiamaci direttamente.',true)
+ submit.hidden=submit.disabled=!available
+ copy.hidden=available
+ const collect=()=>{
+   const v=new FormData(f),field=k=>String(v.get(k)||'').trim()
+   return {Nome:field('nome'),Cognome:field('cognome'),email:field('email'),Telefono:field('telefono'),Comune:field('comune'),CAP:field('cap'),Progetto:service,Lunghezza:field('lunghezza'),Larghezza:field('larghezza'),'Profondità':field('profondita'),Permessi:field('permessi'),Investimento:field('investimento'),Note:field('idea')}
+ }
+ f.addEventListener('input',()=>track('quote_start'),{once:true})
+ const validate=()=>{
+   const text=phone.value.trim()
+   phone.setCustomValidity(!text||(/^\+?[\d() .\/-]+$/.test(text)&&/^\d{6,15}$/.test(text.replace(/\D/g,'')))?'':'Controlla il numero di telefono.')
+ }
+ phone.addEventListener('input',validate)
+ f.addEventListener('input',()=>{copy.textContent='Copia la richiesta'})
+ copy.onclick=async()=>{
+   validate()
+   if(!f.reportValidity())return
+   const text=Object.entries(collect()).map(([key,val])=>key+' · '+val).join('\n')
+   try{await navigator.clipboard.writeText(text);copy.textContent='Richiesta copiata';notify('Testo copiato. Incollalo nella tua e-mail a info@aquatek.it per inviarlo.')}
+   catch{const box=f.querySelector('#testo-copia')||document.createElement('textarea');box.id='testo-copia';box.setAttribute('aria-label','Testo da copiare');box.readOnly=true;box.rows=10;box.value=text;copy.after(box);box.select();notify('Seleziona e copia il testo della richiesta.')}
+ }
+ f.addEventListener('submit',async event=>{
+   event.preventDefault()
+   if(!available||busy||f.elements._honey.value)return
+   validate()
+   if(!f.reportValidity())return
+   if(uncertain&&!window.confirm('L’invio precedente non è confermato. Una nuova richiesta potrebbe arrivare due volte. Vuoi inviarne una nuova?'))return
+   const id=crypto.randomUUID().slice(0,12).toUpperCase()
+   const body={...collect(),Riferimento:id,_subject:'Richiesta dal sito Aquatek · '+id,_template:'table'}
+   busy=true;submit.disabled=true;copy.hidden=true
+   const inputs=[...f.querySelectorAll('input,select,textarea')]
+   inputs.forEach(n=>n.readOnly=true)
+   inputs.forEach(n=>n.disabled=true)
+   f.setAttribute('aria-busy','true');notify('Invio in corso…')
+   const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),20000)
+   let result
+   try{
+     const r=await fetch('https://formsubmit.co/ajax/info@aquatek.it',{method:'POST',headers:{Accept:'application/json','Content-Type':'application/json'},body:JSON.stringify(body),signal:ctl.signal,credentials:'omit',referrerPolicy:'origin'})
+     if(r.ok)result=await r.json()
+   }catch{}finally{
+     clearTimeout(timer);f.setAttribute('aria-busy','false')
+     inputs.forEach(n=>{n.disabled=false;n.readOnly=false})
+     submit.disabled=false;busy=false
    }
+   const activation=/activat|confirm|verif|check your (email|inbox)/i.test(result?.message||'')
+   if(!activation&&(result?.success===true||result?.success==='true')){
+     uncertain=false;f.reset()
+     notify('Grazie. Il servizio ha accettato la richiesta. Riferimento '+id+'.')
+     track('quote_accepted')
+   }else{
+     uncertain=true;copy.hidden=false;copy.textContent='Copia la richiesta'
+     const tel=document.querySelector('.direct a[href^="tel:"]')?.textContent
+     notify((activation?'Il servizio è in attesa di attivazione.':'Invio non confermato.')+' Riferimento '+id+'. I dati restano qui. Chiamaci al '+tel+' oppure scrivi a info@aquatek.it.',true)
+     track('quote_unconfirmed')
+   }
+   status.focus({preventScroll:true});status.scrollIntoView({block:'nearest'})
+ })
+})(track,search)
+})()
+;(function scorri(){
+ for(const gallery of document.querySelectorAll('.carosello')){
+   const reel=gallery.querySelector('.nastro'),slides=[...reel.children],live=gallery.querySelector('.passi span')
+   const index=()=>Math.max(0,Math.min(slides.length-1,Math.round(reel.scrollLeft/reel.clientWidth)))
+   const go=step=>reel.scrollTo({left:((index()+step+slides.length)%slides.length)*reel.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
+   for(const el of gallery.querySelectorAll('[data-step]'))el.onclick=()=>go(Number(el.dataset.step))
+   reel.addEventListener('scroll',()=>{const text=(index()+1)+' / '+slides.length;if(live.textContent!==text)live.textContent=text},{passive:true})
+   reel.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(e.key==='ArrowLeft'?-1:1)}}
  }
 })()
 
