@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="tit-skimmer desc-skimmer" width="760" height="590" viewBox="0 0 760 590" font-family="Arial, sans-serif" text-anchor="middle" font-weight="500">
+<title id="tit-skimmer">Ricircolo dell’acqua nella piscina a skimmer</title>
+<desc id="desc-skimmer">L’acqua entra nello skimmer sotto il bordo. Dalla linea di aspirazione alla pompa, al filtro e alle bocchette di mandata. Dopo il filtro si può deviare l’acqua verso il riscaldamento.</desc>
+<defs><linearGradient id="bacino-skimmer" x2="0" y2="1"><stop stop-color="#cbf5ff"/><stop offset="1" stop-color="#65c3ef"/></linearGradient></defs>
+<rect width="760" height="590" fill="#f1f9fe"/>
+<path d="M50 84H120V246H485V84H681" stroke="#adc6d8" fill="none" stroke-width="16" stroke-linejoin="round"/>
+<path d="M128 121H477V238H128Z" fill="url(#bacino-skimmer)"/>
+<g data-parte="1"><path d="M128 121H477" stroke="#007cbc" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M274 54v14" stroke="#003e78" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><text x="274" y="43" fill="#003e78" font-size="22">Bacino d’acqua</text>
+<path d="M318 136h125" stroke="#007cbc" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-8-9 9 0-8 9Z" fill="#007cbc" transform="translate(444 136) rotate(0)"/>
+<path d="M472 105H547V84H629V185H547V143H472" fill="white" stroke="#003e78" stroke-width="3"/>
+<path d="M467 121H622V178H553V139H467Z" fill="#81d6f5"/>
+<path d="M560 130H616L608 165H568Z" fill="#fff" stroke="#003e78" stroke-width="2"/>
+<path d="M571 134l5 27 M584 134v27 M599 134l-2 27 M607 134l-3 27" stroke="#007cbc" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M544 83h89" stroke="#003e78" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M479 122h62" stroke="#007cbc" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M-8-9 9 0-8 9Z" fill="#007cbc" transform="translate(523 122) rotate(0)"/>
+<text x="589" y="54" fill="#003e78" font-size="21">Skimmer</text><circle cx="513" cy="47" r="16" fill="#007cbc" stroke="white" stroke-width="2"/><text x="513" y="53" fill="white" font-size="18" font-weight="700">1</text></g>
+
+<g data-parte="2"><path d="M586 186V218Q586 230 599 230H625V372H568" stroke="#007cbc" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-8-9 9 0-8 9Z" fill="#007cbc" transform="translate(625 276) rotate(90)"/><path d="M-8-9 9 0-8 9Z" fill="#007cbc" transform="translate(591 372) rotate(180)"/>
+<text x="517" y="313" fill="#007cbc" font-size="18">Linea di aspirazione</text><circle cx="391" cy="308" r="16" fill="#007cbc" stroke="white" stroke-width="2"/><text x="391" y="314" fill="white" font-size="18" font-weight="700">2</text>
+<g stroke="#003e78" stroke-width="3" fill="white">
+<rect x="472" y="351" width="60" height="45" rx="7"/><circle cx="536" cy="372" r="30"/>
+<circle cx="536" cy="372" r="15" fill="#eaf7fe"/><path d="M478 362h23m-23 10h23m-23 10h23M476 407H563M487 396v11m54-7v7"/></g>
+<path d="M537 360l-11 18h21Z" stroke="#007cbc" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="523" y="440" fill="#003e78" font-size="19">Pompa di</text><text x="523" y="462" fill="#003e78" font-size="19">filtrazione</text></g>
+<g data-parte="3"><path d="M471 372H392" stroke="#007cbc" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M-8-9 9 0-8 9Z" fill="#007cbc" transform="translate(434 372) rotate(180)"/>
+<rect x="318" y="330" width="75" height="81" rx="28" fill="white" stroke="#003e78" stroke-width="3"/>
+<path d="M322 370H389V385Q389 407 363 407H350Q322 407 322 385Z" fill="#9bd8ee"/>
+<path stroke-dasharray="3 5" d="M344 330h24 M336 415h39 M328 377h55m-55 12h55m-47 11h40" stroke="#003e78" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="356" y="451" fill="#003e78" font-size="20">Filtro</text><circle cx="306" cy="444" r="16" fill="#003e78" stroke="white" stroke-width="2"/><text x="306" y="450" fill="white" font-size="18" font-weight="700">3</text></g>
+<g data-parte="4"><path d="M317 372H115" stroke="#003e78" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M-8-9 9 0-8 9Z" fill="#003e78" transform="translate(284 372) rotate(180)"/>
+<path d="M252 372V510H205 M138 510H117V372" stroke="#ae4c24" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-8-9 9 0-8 9Z" fill="#ae4c24" transform="translate(252 453) rotate(90)"/><path d="M-8-9 9 0-8 9Z" fill="#ae4c24" transform="translate(117 451) rotate(-90)"/>
+<path d="M168 360l32 24v-24l-32 24Z" fill="white" stroke="#003e78" stroke-width="3"/>
+<circle cx="252" cy="372" r="6" fill="#003e78"/><circle cx="117" cy="372" r="6" fill="#003e78"/>
+<text x="186" y="344" fill="#003e78" font-size="19">Bypass</text><circle cx="119" cy="337" r="16" fill="#ae4c24" stroke="white" stroke-width="2"/><text x="119" y="343" fill="white" font-size="18" font-weight="700">4</text>
+<rect x="143" y="479" width="83" height="61" rx="8" fill="#fff5ed" stroke="#ae4c24" stroke-width="3"/>
+<path d="M164 523q-7-8 0-14t0-14m20 28q-7-8 0-14t0-14m20 28q-7-8 0-14t0-14" stroke="#ae4c24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="185" y="568" fill="#ae4c24" font-size="18">Riscaldamento opzionale</text></g>
+<g data-parte="5"><path d="M116 372H54V176H121 M54 219H121" stroke="#003e78" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-8-9 9 0-8 9Z" fill="#003e78" transform="translate(54 327) rotate(-90)"/>
+<g transform="translate(121 176) rotate(0)"><rect x="-14" y="-7" width="20" height="14" rx="2" fill="white" stroke="#003e78" stroke-width="3"/><path d="M6-11V11" stroke="#003e78" stroke-width="5"/><path d="M14 0h44 M14-6l32-8 M14 6l32 8" stroke="#007cbc" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-8-9 9 0-8 9Z" fill="#007cbc" transform="translate(54 0) rotate(0)"/></g><g transform="translate(121 219) rotate(0)"><rect x="-14" y="-7" width="20" height="14" rx="2" fill="white" stroke="#003e78" stroke-width="3"/><path d="M6-11V11" stroke="#003e78" stroke-width="5"/><path d="M14 0h44 M14-6l32-8 M14 6l32 8" stroke="#007cbc" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M-8-9 9 0-8 9Z" fill="#007cbc" transform="translate(54 0) rotate(0)"/></g>
+<circle cx="252" cy="181" r="16" fill="#003e78" stroke="white" stroke-width="2"/><text x="252" y="187" fill="white" font-size="18" font-weight="700">5</text><text x="351" y="178" fill="#003e78" font-size="19">Bocchette di</text>
+<text x="351" y="201" fill="#003e78" font-size="19">mandata</text></g>
+<path d="M350 503h44" stroke="#007cbc" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="534" y="509" fill="#007cbc" font-size="18">Aspirazione e raccolta</text>
+<path d="M350 531h44" stroke="#003e78" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="534" y="537" fill="#003e78" font-size="18">Mandata alla piscina</text>
+<path d="M350 559h44" stroke="#ae4c24" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="534" y="565" fill="#ae4c24" font-size="18">Ramo di riscaldamento</text>
+</svg>

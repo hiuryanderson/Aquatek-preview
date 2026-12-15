@@ -226,3 +226,37 @@
    new IntersectionObserver(([change])=>{if(!change.isIntersecting)work.pause()}).observe(work)
  }
 })()
+
+;(function interazioni(richieste){
+ const menu=document.querySelector('#menu')
+ const subs=[...menu.querySelectorAll('details.sub')]
+ for(const el of subs)el.addEventListener('toggle',()=>{if(el.open)for(const other of subs)if(other!==el)other.open=false})
+ const opt=menu.querySelector('.opzioni')
+ matchMedia('(max-width:920px)').addEventListener('change',()=>opt.open=false)
+ document.addEventListener('click',e=>{
+   if(!opt.contains(e.target))opt.open=false
+ })
+ document.addEventListener('focusin',e=>{
+   if(!opt.contains(e.target)&&(!menu.contains(e.target)||!matchMedia('(max-width:920px)').matches))opt.open=false
+ })
+ document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&opt.open){e.stopImmediatePropagation();opt.open=false;opt.querySelector('summary').focus()}
+ },true)
+ const opzione=new URLSearchParams(location.search).get('opzione'),idea=document.querySelector('#request textarea[name="idea"]')
+ if(idea&&!idea.value){
+   if(opzione==='assistenza')idea.value='Vorrei richiedere assistenza per la mia piscina.'
+   else if(Object.hasOwn(richieste,opzione))idea.value='Vorrei una consulenza per '+richieste[opzione]+'.'
+ }
+ const box=document.getElementById('circuito')
+ if(!box)return
+ const btn=[...box.querySelectorAll('[data-punto]')],parts=[...box.querySelectorAll('[data-parte]')]
+ for(const b of btn)b.addEventListener('click',()=>{
+   const selected=b.getAttribute('aria-pressed')==='true'?'':b.dataset.punto
+   for(const other of btn)other.setAttribute('aria-pressed',String(selected===other.dataset.punto))
+   for(const part of parts)part.classList.toggle('attenua',!!selected&&selected!==part.dataset.parte)
+   if(selected&&matchMedia('(max-width:920px)').matches){
+     const figure=box.querySelector('figure')
+     if(figure.getBoundingClientRect().top<60)figure.scrollIntoView({block:'start'})
+   }
+ })
+})({"idromassaggio":"una seduta con idromassaggio","cascata-cervicale":"una cascata cervicale","blower-geyser":"un geyser ad aria con blower","tapparella":"una copertura a tapparella","invernale":"una copertura invernale di sicurezza","isotermica":"una copertura isotermica","pompa-di-calore":"una pompa di calore","scambiatore":"uno scambiatore di calore"})
