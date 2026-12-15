@@ -111,7 +111,7 @@
    if(film.getAttribute('src'))return
    film.muted=true
    film.preload='auto'
-   film.src=film.dataset.folder+(portrait.matches?'verticale':'panorama')+'.mp4'
+   film.src=film.dataset.folder+(portrait.matches?'verticale':'panorama')+'.mp4?m=3'
  }
  function draw(){
    const time=pending??film.currentTime
@@ -172,7 +172,7 @@
  document.addEventListener('aquatek:confronto',run)
  new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;run()},{threshold:0}).observe(film)
  run()
-})([0,3.3333333333333335,5,6.333333333333333,8.583333333333334,10.583333333333334,12.666666666666666,14.5,15.75],18)
+})([0,2.25,4.166666666666667,6.166666666666667,8.083333333333334,9.833333333333334,11.666666666666666,13.75,15.666666666666666],18)
  const viewer=$('#viewer')
  if(viewer){
    for(const btn of document.querySelectorAll('[data-zoom]')){
@@ -215,6 +215,58 @@
  }
 })()
 
+;(function attivaMedia(){
+ const one=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+ const screen=one('#cinema'),big=screen.querySelector('video')
+ function stopOther(playing){for(const v of all('video'))if(v!==playing&&!v.paused)v.pause()}
+ for(const v of all('video'))v.addEventListener('play',()=>stopOther(v))
+ if('IntersectionObserver' in window){
+   const obs=new IntersectionObserver(list=>{for(const e of list)if(!e.isIntersecting)e.target.pause()})
+   for(const v of all('.ripresa video'))obs.observe(v)
+ }
+ for(const b of all('[data-guarda]')){
+   b.addEventListener('click',()=>{
+     const clip=b.parentNode.querySelector('video[hidden]')
+     const label=clip?clip.getAttribute('aria-label'):'Aquatek · Le nostre piscine'
+     big.src=clip?clip.src:matchMedia('(max-aspect-ratio:4/5)').matches?big.dataset.tall:big.dataset.wide
+     big.setAttribute('aria-label',label)
+     screen.querySelector('p').textContent=label
+     screen.showModal()
+     big.play().catch(()=>{})
+   })
+ }
+ screen.addEventListener('close',()=>{big.pause();big.removeAttribute('src');big.load()})
+ for(const modal of all('.schermo'))modal.addEventListener('click',e=>{if(e.target===modal)modal.close()})
+ const palette=one('#luci-video')
+ if(palette){
+   const btns=all('[data-tinta]')
+   let target=null
+   function select(b){for(const x of btns)x.setAttribute('aria-pressed',String(x===b))}
+   function seek(){if(target!==null&&palette.readyState>=1)palette.currentTime=target}
+   palette.addEventListener('loadedmetadata',seek)
+   palette.addEventListener('play',()=>{if(target!==null)palette.currentTime=0;target=null;select(null)})
+   palette.addEventListener('seeked',()=>{if(target!==null&&Math.abs(target-palette.currentTime)>.1){target=null;select(null)}})
+   for(const b of btns)b.addEventListener('click',()=>{
+     palette.pause();target=Number(b.dataset.tinta);select(b)
+     if(palette.readyState>=1)seek()
+     else if(palette.preload==='none'){palette.preload='auto';palette.load()}
+   })
+ }
+ const viewer=one('#ingrandita')
+ if(viewer){
+   const group=all('.apri-opera')
+   let pos=0
+   const show=i=>{
+     pos=(i+group.length)%group.length
+     const im=group[pos].querySelector('img'),out=viewer.querySelector('img')
+     out.src=im.src;out.alt=im.alt
+     viewer.querySelector('span').textContent=(pos+1)+' / '+group.length+' · '+group[pos].nextElementSibling.textContent
+   }
+   group.forEach((btn,i)=>btn.addEventListener('click',()=>{show(i);viewer.showModal()}))
+   viewer.querySelectorAll('div button').forEach((b,i)=>b.onclick=()=>show(pos+(i?1:-1)))
+   viewer.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key))show(pos+(e.key==='ArrowRight'?1:-1))}
+ }
+})()
 ;(()=>{
  const area=new URLSearchParams(location.search).get('zona')
  const field=document.querySelector('#request input[name="comune"]')
@@ -259,4 +311,4 @@
      if(figure.getBoundingClientRect().top<60)figure.scrollIntoView({block:'start'})
    }
  })
-})({"idromassaggio":"una seduta con idromassaggio","cascata-cervicale":"una cascata cervicale","blower-geyser":"un geyser ad aria con blower","tapparella":"una copertura a tapparella","invernale":"una copertura invernale di sicurezza","isotermica":"una copertura isotermica","pompa-di-calore":"una pompa di calore","scambiatore":"uno scambiatore di calore"})
+})({"idromassaggio":"una seduta con idromassaggio","cascata-cervicale":"una cascata cervicale","blower-geyser":"un geyser ad aria con blower","tapparella":"una copertura a tapparella","invernale":"una copertura invernale di sicurezza","isotermica":"una copertura isotermica","pompa-di-calore":"una pompa di calore","scambiatore":"uno scambiatore di calore","bianco":"l’illuminazione a LED bianchi","rgb-rgbw":"i fari LED RGB e RGBW","gradini":"l’illuminazione dei gradini e del bordo","comandi-luce":"i comandi e gli scenari di luce"})
