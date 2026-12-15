@@ -214,3 +214,15 @@
    }
  }
 })()
+
+;(()=>{
+ const area=new URLSearchParams(location.search).get('zona')
+ const field=document.querySelector('#request input[name="comune"]')
+ if(field&&!field.value&&["Treviso","Padova","Venezia","Udine","Vicenza","Jesolo","Bibione"].includes(area))field.value=area
+ const work=document.querySelector('.film-opera video')
+ const start=document.querySelector('#film')
+ if(work){
+   work.addEventListener('play',()=>{if(start&&!start.paused)start.pause()})
+   new IntersectionObserver(([change])=>{if(!change.isIntersecting)work.pause()}).observe(work)
+ }
+})()

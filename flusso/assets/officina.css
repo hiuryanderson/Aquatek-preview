@@ -1,0 +1,78 @@
+/* Flusso · Cantieri e territorio */
+@media(min-width:921px) and (max-width:1280px){
+ header #menu{gap:clamp(13px,1.52vw,20px);font-size:clamp(12px,1.16vw,14px)}
+ header .logo{width:clamp(155px,16vw,205px)}
+ header .quick .btn{gap:16px;padding-inline:18px}
+}
+@media(max-width:920px){
+ header.open #menu{max-height:calc(100dvh - var(--top));overflow-y:auto;overscroll-behavior:contain}
+}
+.spazio{padding-block:clamp(64px,8vw,136px)}
+.officina{background:var(--sand)}
+.indice-opera{display:grid;margin-top:22px}
+.indice-opera a{display:flex;gap:14px;align-items:center;padding:12px 0 16px;background:url(linea-menu.svg) center bottom/100% 6px no-repeat;font-size:16px;color:var(--ink)}
+.indice-opera small{font:600 12px/1.5 Manrope,Arial,sans-serif;letter-spacing:.1em;color:#0069a6}
+.indice-opera svg{margin-left:auto;width:18px;color:var(--blu)}
+.indice-opera a:hover{color:var(--blu)}
+#cantieri,#sede,#metodo,#fasi,.trio article[id],#diari>section{scroll-margin-top:calc(var(--top) + 18px)}
+.trio .altre-foto{margin-top:18px}
+.focus-work,.work-intro,.sede,#territorio{display:grid;grid-template-columns:4fr 6fr;align-items:center;gap:clamp(35px,6.5vw,135px)}
+.sede{grid-template-columns:6fr 4fr}
+.sede figure,.film-opera{min-width:0}
+.sede img,.film-opera video,.trio img,.extra-gallery img{width:100%;height:auto;object-fit:cover;display:block}
+.film-opera video{aspect-ratio:16/9;background:#032d54}
+.film-opera figcaption,.sede figcaption{margin-top:12px;font-size:12px;letter-spacing:.035em;color:var(--muted)}
+.sede h2,.officina h2,#territorio h2,.processo h2,.work-gallery h2,.work-intro h1{font-size:clamp(44px,4.8vw,82px);margin:0 0 26px}
+.spazio .line,.work-intro .line,.works-link .line,#altri-progetti .line{margin-top:26px}
+.works-link{display:flex;justify-content:center}
+#territorio{padding-block:clamp(54px,7.25vw,115px);grid-template-columns:.85fr 1.15fr}
+#territorio h2{font-size:clamp(40px,4.4vw,78px)}
+#territorio .tag,.spazio .tag,.work-gallery .tag,.work-intro .tag{margin:0 0 24px}
+.zone-list.region-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(18px,3vw,56px);justify-items:stretch}
+.zone-list a{font:400 clamp(26px,2.5vw,44px)/1.25 var(--serif);letter-spacing:-.03em;display:flex;align-items:center;justify-content:space-between;gap:4px;padding:16px 0 21px;background:url(linea-menu.svg) center bottom/100% 7px no-repeat;transition:color .25s}
+.zone-list svg{width:21px;color:var(--blu);flex-shrink:0;transition:transform .25s}
+.zone-list a:hover,.zone-list a[aria-current]{color:var(--blu)}
+.zone-list a:hover svg{transform:rotate(-35deg)}
+aside .zone-list a{font:500 15px/1.6 Manrope,Arial,sans-serif;padding-block:11px}
+aside .zone-list svg{width:16px}
+.body-grid aside .tag{margin-bottom:10px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,66px);margin-top:40px}
+.trio article{padding:0;min-width:0}
+.trio small{background:url(segno-menu.svg) top left/51px 8px no-repeat;display:block;padding-top:22px;color:#0069a6;letter-spacing:.115em;font:600 12px/1.45 Manrope,Arial,sans-serif;text-transform:uppercase}
+.trio img{aspect-ratio:1.6;margin-bottom:20px}
+.trio img+img{margin-top:12px}
+.trio h3{font-size:clamp(29px,2.67vw,52px);margin:14px 0 16px}
+.trio p{font-size:clamp(15px,1.085vw,19px)}
+#fasi,.work-gallery,#diari .processo,#altri-progetti:not(:empty){border-top:1px solid var(--hair)}
+#fasi{margin-top:44px}
+.work-gallery,#altri-progetti:not(:empty){padding-top:60px}
+.work-page .album{margin-top:42px}
+#opera-in-evidenza:not(:empty){border-top:1px solid var(--hair)}
+#opera-in-evidenza .spazio{padding-top:42px}
+.extra-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding-block:50px}
+.extra-gallery img:only-child{grid-column:1/-1}
+.work-page .processo .line,#opera-in-evidenza .processo .line{margin-top:28px}
+@media(max-width:920px){
+ .focus-work,.work-intro,.sede,#territorio{gap:36px}
+ .trio{gap:22px}
+ .trio h3{font-size:30px}
+ .zone-list a{font-size:26px}
+ .zone-list svg{width:17px}
+ .film-opera figcaption,.sede figcaption{font-size:11px}
+}
+@media(max-width:760px){
+ .focus-work,.work-intro,.sede,#territorio,.trio{grid-template-columns:minmax(0,1fr)}
+ .focus-work,.work-intro,.sede,#territorio{gap:30px}
+ .work-intro h1,.spazio h2,#territorio h2,.work-gallery h2{font-size:clamp(40px,11vw,62px);margin-bottom:18px}
+ .sede figure{order:2}
+ .trio{gap:40px;margin-top:34px}
+ .trio h3{font-size:34px;margin-top:8px}
+ .trio small{font-size:11px}
+ .zone-list a{font-size:clamp(24px,6.65vw,34px);padding:13px 0 18px}
+ .spazio{padding-block:52px}
+ .spazio .tag,#territorio .tag{margin-bottom:19px}
+ .spazio .line,.work-intro .line,.works-link .line{margin-top:21px}
+ .works-link .line{font-size:14px}
+ .extra-gallery{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.zone-list a,.zone-list svg{transition:none}}
