@@ -115,7 +115,7 @@
 .scelte-grid.quattro img{aspect-ratio:1.92}
 .scelte-grid.quattro a:first-child img{object-position:65% 50%}
 .soluzione figure:has(.guarda){position:relative}
-#cascata-cervicale img{height:auto;aspect-ratio:auto}
+#cascata-cervicale img{height:auto;aspect-ratio:auto 1780 / 864}
 #cascata-cervicale,#idromassaggio,#blower-geyser,#tavolozza,.soluzione,#collezione,#filmati{scroll-margin-top:calc(var(--top) + 14px)}
 .guarda,.apri-film{display:flex;align-items:center;justify-content:center;gap:8px;font:600 14px/1.35 Manrope,Arial,sans-serif;letter-spacing:.012em;min-height:44px}
 .guarda{position:absolute;bottom:14px;left:14px;padding:0 18px 0 13px;border:1px solid #fff8;border-radius:30px;background:#052943d6;color:white;backdrop-filter:blur(8px)}
