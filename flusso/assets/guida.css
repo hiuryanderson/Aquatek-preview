@@ -73,6 +73,7 @@
 #progetti .split.intro{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
 #progetti .intro>div{min-width:0}
 #progetti .intro h2{text-wrap:balance}
+#progetti .intro>div p:last-child{font:italic 500 clamp(25px,2.1vw,36px)/1.15 var(--serif);color:#006cb3;text-wrap:balance}
 @media(min-width:921px){
  .soluzione:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.09fr)}
  .soluzione:nth-of-type(even) figure{order:2}
