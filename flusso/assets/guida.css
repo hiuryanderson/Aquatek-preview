@@ -70,10 +70,10 @@
 .end a.scrivi svg{width:18px}
 .end h2{font-size:clamp(48px,5.1vw,89px)}
 .end h2 em{white-space:nowrap}
-#progetti .split.intro{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
-#progetti .intro>div{min-width:0}
-#progetti .intro h2{text-wrap:balance}
-#progetti .intro>div p:last-child{font:italic 500 clamp(25px,2.1vw,36px)/1.15 var(--serif);color:#006cb3;text-wrap:balance}
+#progetti .intro h2{text-align:center;text-wrap:balance;margin-bottom:clamp(24px,2.5vw,42px)}
+#progetti .intro>div{max-width:clamp(680px,54vw,850px);margin-inline:auto}
+#progetti .intro>div p{max-width:none}
+#progetti .intro>div p:last-child{font:italic 500 clamp(25px,2vw,34px)/1.2 var(--serif);color:#006cb3;text-align:center;text-wrap:balance}
 @media(min-width:921px){
  .soluzione:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.09fr)}
  .soluzione:nth-of-type(even) figure{order:2}
