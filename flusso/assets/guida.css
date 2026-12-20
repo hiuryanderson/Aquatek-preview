@@ -1,8 +1,7 @@
 /* Le piscine e gli optional */
-#domande-frequenti .faqs{counter-reset:domanda}
-#domande-frequenti details{counter-increment:domanda}
+#domande-frequenti details[id]{scroll-margin-top:calc(var(--top) + 12px)}
 #domande-frequenti summary{display:grid;grid-template-columns:1.6rem minmax(0,1fr) 18px;gap:clamp(10px,1.25vw,20px)}
-#domande-frequenti summary::before{content:counter(domanda,decimal-leading-zero) ".";font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--blu)}
+#domande-frequenti summary::before{content:attr(data-numero) ".";font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--blu)}
 #domande-frequenti details[open] summary{color:var(--blu)}
 @media(min-width:701px){
  #domande-frequenti details p{padding-left:calc(1.6rem + clamp(10px,1.25vw,20px))}
