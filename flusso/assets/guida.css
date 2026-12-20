@@ -1,3 +1,13 @@
+/* Intestazione della homepage */
+.home header .logo{transform-origin:left center;scale:1.08}
+.home #menu>a,.home #menu>.sub>summary{font-size:1.125em;font-weight:700}
+@media(min-width:1281px){
+ .home #menu{gap:clamp(24px,calc(5vw - 40px),56px)}
+}
+@media(max-width:920px){
+ .home #menu>a,.home #menu>.sub>summary{font-size:1.06em}
+}
+
 /* Le piscine e gli optional */
 #domande-frequenti details[id]{scroll-margin-top:calc(var(--top) + 12px)}
 #domande-frequenti summary{display:grid;grid-template-columns:1.6rem minmax(0,1fr) 18px;gap:clamp(10px,1.25vw,20px)}
@@ -16,6 +26,8 @@
 #piscine{padding-block:clamp(54px,6vw,98px) clamp(60px,7vw,108px)}
 #piscine .grid article{text-align:left;min-width:0}
 #piscine .type-card{aspect-ratio:1.61}
+.home #piscine img[src$="/skimmer-gradini.webp"]{object-position:50% 70%}
+.home #piscine img[src$="/corte-veneta.webp"]{object-position:center bottom}
 #piscine .type-card div{padding:6%}
 #piscine .type-card h3{font-size:clamp(32px,3vw,52px)}
 #piscine .type-card svg{width:clamp(22px,2vw,36px);height:auto;flex-shrink:0}
