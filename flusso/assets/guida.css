@@ -70,6 +70,24 @@
 .end a.scrivi svg{width:18px}
 .end h2{font-size:clamp(48px,5.1vw,89px)}
 .end h2 em{white-space:nowrap}
+.home #sede{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,3.6vw,62px);align-items:start}
+.home #sede .titolo-squadra{order:-1;grid-column:1/-1;text-align:center}
+.home #sede .tag{justify-content:center}
+.home #sede h2{font-size:clamp(40px,4.1vw,68px);max-width:24em;margin:0 auto .36em;line-height:1.07}
+.home #sede .titolo-squadra p:last-child{font-size:clamp(17px,1.4vw,23px);color:var(--blu);text-wrap:balance}
+.home #sede .testo-squadra p:last-child{font-weight:600;color:var(--ink)}
+@media(min-width:921px){
+ .home #sede figure{position:sticky;top:calc(var(--top) + 24px)}
+}
+@media(max-width:920px){
+ .home #sede{grid-template-columns:minmax(0,1fr)}
+ .home #sede figure{order:2}
+}
+#territorio ul.zone-list{padding:0;margin:0;list-style:none}
+#territorio .zone-list li{font:400 clamp(26px,2.5vw,44px)/1.25 var(--serif);letter-spacing:-.03em;padding:16px 0 21px;background:url(linea-menu.svg) center bottom/100% 7px no-repeat}
+@media(max-width:760px){
+ #territorio .zone-list li{font-size:clamp(24px,6.65vw,34px);padding:13px 0 18px}
+}
 #percorso .method h2{font-size:clamp(41px,4.4vw,72px);line-height:1.06}
 #percorso .method article h3{line-height:1.12}
 @media(min-width:921px){
