@@ -74,6 +74,38 @@
 #progetti .intro>div{max-width:clamp(680px,54vw,850px);margin-inline:auto}
 #progetti .intro>div p{max-width:none}
 #progetti .intro>div p:last-child{font:italic 500 clamp(25px,2vw,34px)/1.2 var(--serif);color:#006cb3;text-align:center;text-wrap:balance}
+#progetti .collect{text-align:center;margin-top:clamp(22px,2vw,34px)}
+#progetti .collect a{min-height:44px}
+figure.card:hover img{transform:none}
+#progetti .selected{margin-top:clamp(32px,4vw,64px);gap:clamp(28px,3vw,50px)}
+#progetti .selected .card:nth-child(2){margin-top:0}
+#progetti .selected .card:nth-child(3){grid-row:2}
+#progetti .selected .card:not(:first-child) .photo{aspect-ratio:1.9}
+#progetti .altre-foto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,28px);margin-top:clamp(30px,4vw,64px)}
+#progetti .altre-foto img{display:block;width:100%;height:auto;aspect-ratio:1.45;object-fit:cover}
+@media(min-width:761px){
+ #progetti .selected .card:first-child{align-self:stretch;display:flex;flex-direction:column}
+ #progetti .selected .card:first-child .photo{aspect-ratio:auto;flex:1}
+ #progetti .selected .card:first-child img{position:absolute;inset:0}
+}
+@media(max-width:760px){
+ #progetti .selected{display:flex;flex-direction:column}
+ #progetti .altre-foto{grid-template-columns:1fr}
+ #progetti .altre-foto img{aspect-ratio:1.9}
+}
+#lavorazioni .service-list article{display:flex;align-items:baseline;gap:clamp(14px,1.8vw,32px);border-top:1px solid #b7d4e8;padding-block:clamp(25px,2.7vw,48px)}
+#lavorazioni .service-list article:last-child{border-bottom:1px solid #b7d4e8}
+#lavorazioni .service-list article>div{min-width:0}
+#lavorazioni .service-list p{max-width:62ch}
+#lavorazioni .service-list h3{font-size:clamp(29px,2.75vw,46px);overflow-wrap:break-word}
+@media(min-width:921px) and (min-height:700px){
+ #lavorazioni .services>div:first-child{align-self:start;position:sticky;top:calc(var(--top) + 24px)}
+ #lavorazioni .services img{max-height:43vh}
+}
+@media(max-width:480px){
+ #lavorazioni .service-list article{display:block}
+ #lavorazioni .service-list h3{margin-top:7px}
+}
 @media(min-width:921px){
  .soluzione:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.09fr)}
  .soluzione:nth-of-type(even) figure{order:2}
