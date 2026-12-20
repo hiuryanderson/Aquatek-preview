@@ -266,7 +266,7 @@
 
 ;(function attivaMedia(){
  const one=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
- const screen=one('#cinema'),big=screen.querySelector('video')
+ const screen=one('#cinema'),big=screen?.querySelector('video')
  function stopOther(playing){for(const v of all('video'))if(v!==playing&&!v.paused)v.pause()}
  for(const v of all('video'))v.addEventListener('play',()=>stopOther(v))
  if('IntersectionObserver' in window){
@@ -276,15 +276,15 @@
  for(const b of all('[data-guarda]')){
    b.addEventListener('click',()=>{
      const clip=b.parentNode.querySelector('video[hidden]')
-     const label=clip?clip.getAttribute('aria-label'):'Aquatek · Le nostre piscine'
-     big.src=clip?clip.src:matchMedia('(max-aspect-ratio:4/5)').matches?big.dataset.tall:big.dataset.wide
+     const label=clip.getAttribute('aria-label')
+     big.src=clip.src
      big.setAttribute('aria-label',label)
      screen.querySelector('p').textContent=label
      screen.showModal()
      big.play().catch(()=>{})
    })
  }
- screen.addEventListener('close',()=>{big.pause();big.removeAttribute('src');big.load()})
+ screen?.addEventListener('close',()=>{big.pause();big.removeAttribute('src');big.load()})
  for(const modal of all('.schermo'))modal.addEventListener('click',e=>{if(e.target===modal)modal.close()})
  const palette=one('#luci-video')
  if(palette){
@@ -303,7 +303,7 @@
  }
  const viewer=one('#ingrandita')
  if(viewer){
-   const group=all('.apri-opera')
+   let group=[]
    let pos=0
    const show=i=>{
      pos=(i+group.length)%group.length
@@ -311,7 +311,10 @@
      out.src=im.src;out.alt=im.alt
      viewer.querySelector('span').textContent=(pos+1)+' / '+group.length+' · '+group[pos].nextElementSibling.textContent
    }
-   group.forEach((btn,i)=>btn.addEventListener('click',()=>{show(i);viewer.showModal()}))
+   for(const box of all('.collezione')){
+     const buttons=[...box.querySelectorAll('.apri-opera')]
+     buttons.forEach((btn,i)=>btn.addEventListener('click',()=>{group=buttons;show(i);viewer.showModal()}))
+   }
    viewer.querySelectorAll('div button').forEach((b,i)=>b.onclick=()=>show(pos+(i?1:-1)))
    viewer.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key))show(pos+(e.key==='ArrowRight'?1:-1))}
  }
