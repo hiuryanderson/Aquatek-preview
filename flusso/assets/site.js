@@ -111,7 +111,7 @@
    if(film.getAttribute('src'))return
    film.muted=true
    film.preload='auto'
-   film.src=film.dataset.folder+(portrait.matches?'verticale':'panorama')+'.mp4?m=5'
+   film.src=film.dataset.folder+(portrait.matches?'verticale':'panorama')+'.mp4?m=6'
  }
  function draw(){
    const time=pending??film.currentTime
@@ -172,7 +172,7 @@
  document.addEventListener('aquatek:confronto',run)
  new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;run()},{threshold:0}).observe(film)
  run()
-})([0,2.25,4.25,6.166666666666667,18,19.916666666666668],22.25)
+})([0,2.25,4.25],6.166666666666667)
  const viewer=$('#viewer')
  if(viewer){
    for(const btn of document.querySelectorAll('[data-zoom]')){

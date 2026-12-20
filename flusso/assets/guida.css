@@ -70,6 +70,9 @@
 .end a.scrivi svg{width:18px}
 .end h2{font-size:clamp(48px,5.1vw,89px)}
 .end h2 em{white-space:nowrap}
+#progetti .split.intro{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+#progetti .intro>div{min-width:0}
+#progetti .intro h2{text-wrap:balance}
 @media(min-width:921px){
  .soluzione:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.09fr)}
  .soluzione:nth-of-type(even) figure{order:2}
