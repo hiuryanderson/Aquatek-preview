@@ -313,6 +313,25 @@
    }
    for(const box of all('.collezione')){
      const buttons=[...box.querySelectorAll('.apri-opera')]
+     if(buttons.length>9){
+       const figures=[...box.querySelectorAll('figure')]
+       const more=document.createElement('button')
+       more.type='button'
+       more.className='mostra-foto'
+       const toggle=expanded=>{
+         figures.slice(9).forEach(f=>f.hidden=!expanded)
+         more.textContent=expanded?'Mostra meno foto':'Mostra tutte le foto ('+figures.length+')'
+         more.setAttribute('aria-expanded',String(expanded))
+       }
+       toggle(false)
+       more.onclick=()=>{
+         const opening=more.getAttribute('aria-expanded')==='false'
+         toggle(opening)
+         if(opening)buttons[9].focus()
+         else box.scrollIntoView({block:'start'})
+       }
+       box.after(more)
+     }
      buttons.forEach((btn,i)=>btn.addEventListener('click',()=>{group=buttons;show(i);viewer.showModal()}))
    }
    viewer.querySelectorAll('div button').forEach((b,i)=>b.onclick=()=>show(pos+(i?1:-1)))
