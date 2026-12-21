@@ -349,12 +349,6 @@
  const area=new URLSearchParams(location.search).get('zona')
  const field=document.querySelector('#request input[name="comune"]')
  if(field&&!field.value&&["Treviso","Padova","Venezia","Udine","Vicenza","Jesolo","Bibione"].includes(area))field.value=area
- const work=document.querySelector('.film-opera video')
- const start=document.querySelector('#film')
- if(work){
-   work.addEventListener('play',()=>{if(start&&!start.paused)start.pause()})
-   new IntersectionObserver(([change])=>{if(!change.isIntersecting)work.pause()}).observe(work)
- }
 })()
 
 ;(function interazioni(richieste){
@@ -369,17 +363,39 @@
  const menu=document.querySelector('#menu')
  const subs=[...menu.querySelectorAll('details.sub')]
  for(const el of subs)el.addEventListener('toggle',()=>{if(el.open)for(const other of subs)if(other!==el)other.open=false})
- const opt=menu.querySelector('.opzioni')
- matchMedia('(max-width:920px)').addEventListener('change',()=>opt.open=false)
- document.addEventListener('click',e=>{
-   if(!opt.contains(e.target))opt.open=false
+ // I collegamenti puntano alle risposte della home anche dalle pagine interne.
+ const mediaMenu=matchMedia('(max-width:920px)')
+ for(const opt of subs.slice(1)){
+   mediaMenu.addEventListener('change',()=>opt.open=false)
+   document.addEventListener('click',e=>{
+     if(!opt.contains(e.target)||e.target.closest('a'))opt.open=false
+   })
+   document.addEventListener('focusin',e=>{
+     if(!opt.contains(e.target)&&(!menu.contains(e.target)||!mediaMenu.matches))opt.open=false
+   })
+   document.addEventListener('keydown',e=>{
+     if(e.key==='Escape'&&opt.open){e.stopImmediatePropagation();opt.open=false;opt.querySelector('summary').focus()}
+   },true)
+ }
+ const reveal=hash=>{
+   if(!/^#(?:domande-frequenti|faq-[a-z-]+)$/.test(hash))return
+   const target=document.getElementById(hash.slice(1))
+   if(!target)return
+   if(target.matches('details')){
+     target.open=true
+     target.querySelector('summary').focus({preventScroll:true})
+   }
+   requestAnimationFrame(()=>target.scrollIntoView({block:'start'}))
+ }
+ menu.querySelector('.domande').addEventListener('click',e=>{
+   const link=e.target.closest('a')
+   if(!link||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+   const toggle=document.getElementById('hamburger')
+   if(toggle.getAttribute('aria-expanded')==='true')toggle.click()
+   if(link.hash===location.hash)reveal(location.hash)
  })
- document.addEventListener('focusin',e=>{
-   if(!opt.contains(e.target)&&(!menu.contains(e.target)||!matchMedia('(max-width:920px)').matches))opt.open=false
- })
- document.addEventListener('keydown',e=>{
-   if(e.key==='Escape'&&opt.open){e.stopImmediatePropagation();opt.open=false;opt.querySelector('summary').focus()}
- },true)
+ addEventListener('hashchange',()=>reveal(location.hash))
+ if(location.hash)reveal(location.hash)
  const opzione=new URLSearchParams(location.search).get('opzione'),idea=document.querySelector('#request textarea[name="idea"]')
  if(idea&&!idea.value){
    if(opzione==='assistenza')idea.value='Vorrei richiedere assistenza per la mia piscina.'
