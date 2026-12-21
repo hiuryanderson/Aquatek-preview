@@ -254,7 +254,9 @@ figure.card:hover img{transform:none}
  .guida .indice-scelte:has(>a:nth-child(4)),.scelte-grid.quattro,.sequenze,.collezione{grid-template-columns:minmax(0,1fr)}
  .guarda{position:static;min-height:42px;padding:0 16px 0 11px;font-size:13px;margin-top:12px;background:#063458}
  .guida .testata h1{font-size:clamp(41px,11.4vw,64px)}
- .luce{padding:24px 6%;margin-inline:-6%}
+ .luce{padding:24px 5%;margin-inline:0}
+ .luce .toni{gap:8px}
+ .luce .toni button{min-height:40px}
  .luce .ripresa{grid-row:2}
  .toni button{font-size:13px}
  .soluzione figure img{display:block}
@@ -403,4 +405,50 @@ html[data-page="piscine-a-sfioro"] .apertura-piscina img{object-position:62% cen
  .le-piscine #circuito{padding-top:40px}
  .indice-strutture a{gap:10px;font-size:clamp(14px,3.8vw,18px)}
  .indice-strutture img{aspect-ratio:1.29}
+}
+
+/* Strisce fotografiche e colonne di lettura */
+.materiali{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,36px);padding-bottom:clamp(50px,6vw,110px)}
+.le-piscine .materiali figure img{width:100%;height:auto;aspect-ratio:1.36;object-fit:cover}
+.materiali figcaption,.incontro figcaption,.nota-foto{font-size:15px;line-height:1.55;color:var(--muted);margin-top:14px}
+.nota-foto{max-width:78ch;margin-top:clamp(38px,5vw,82px);padding-top:21px;border-top:1px solid var(--hair)}
+html[data-page="piscine-monoblocco-vetroresina"] #dettaglio figure{aspect-ratio:1/1.03}
+html[data-page="piscine-monoblocco-vetroresina"] #approfondimento{padding-top:clamp(35px,4vw,60px);background:url(linea-menu.svg) center top/100% 9px no-repeat}
+html[data-page="coperture-piscina"] #tapparella img{object-position:center 82%}
+.incontro{margin:clamp(24px,3vw,46px) 0 0}
+.incontro img,.story [data-foto-extra],.guida-laterale img{width:100%;height:auto;object-fit:cover;aspect-ratio:1.24}
+.guida-laterale img,.story [data-foto-extra]{margin-top:32px}
+.guida-laterale img{aspect-ratio:4/5}
+.story [data-foto-extra]{aspect-ratio:1.15}
+#lavorazioni .services>div:first-child img{width:100%;height:auto;aspect-ratio:1.14;object-fit:cover}
+#lavorazioni .services>div:first-child img+img{margin-top:24px}
+@media(min-width:961px){
+ .guida-laterale{position:sticky;top:calc(var(--top) + 46px);align-self:start}
+ .guida-laterale img{max-height:60vh}
+ .contact>div:first-child{align-self:start}
+ .body-grid>aside{align-self:start}
+}
+@media(max-width:1050px){
+ .album-cantiere .collezione{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .serie-opere>.collezione>figure:first-child{grid-column:1/-1}
+ .serie-opere>.collezione>figure:first-child img{aspect-ratio:1.9}
+}
+@media(max-width:850px){
+ #lavorazioni .services>div:first-child img{aspect-ratio:1.65}
+ #lavorazioni .services>div:first-child img+img,.guida-laterale img{display:none}
+ .incontro img,.story [data-foto-extra]{aspect-ratio:1.8}
+ html[data-page="piscine-monoblocco-vetroresina"] #dettaglio figure{aspect-ratio:1.25}
+}
+@media(max-width:660px){
+ .materiali{grid-template-columns:1fr;gap:22px}
+ .le-piscine .materiali figure img{aspect-ratio:1.72}
+ .materiali figcaption{margin-top:8px}
+ .story [data-foto-extra]{aspect-ratio:1.49;margin:20px 0 4px}
+}
+.body-grid a.line+article,.body-grid article+article{margin-top:clamp(28px,3vw,48px)}
+@media(min-width:851px){
+ #lavorazioni .services>div:first-child img{max-height:34vh;aspect-ratio:1.5}
+}
+@media(max-width:760px){
+ .incontro{display:none}
 }
