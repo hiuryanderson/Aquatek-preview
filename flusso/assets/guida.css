@@ -324,6 +324,9 @@ footer .social a[data-event="instagram_click"]:focus-visible{outline:2px solid c
 #request .misure,#request .localita,#request .recapiti{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px}
 #request .localita{grid-template-columns:1.65fr 1fr}
 #request .recapiti{grid-template-columns:repeat(2,minmax(0,1fr))}
+#request .campi-obbligatori{margin:6px 0 0;font-size:14px;line-height:1.5;color:#245374}
+#request .fasce{display:grid;gap:7px;margin-top:13px}
+#request .fasce input{flex-shrink:0}
 #request .risposte{margin-top:13px;display:flex;gap:7px;flex-wrap:wrap}
 #request .choice{padding:9px 11px;gap:6px;border:1px solid #b6d2e3;border-radius:4px;background:#fff;min-height:42px}
 #request .choice:has(:checked){background:#ddf5ff;border-color:#057db8}

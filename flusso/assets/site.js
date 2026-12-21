@@ -199,12 +199,19 @@
  copy.hidden=available
  const collect=()=>{
    const v=new FormData(f),field=k=>String(v.get(k)||'').trim()
-   return {Nome:field('nome'),Cognome:field('cognome'),email:field('email'),Telefono:field('telefono'),Comune:field('comune'),CAP:field('cap'),Progetto:service,Lunghezza:field('lunghezza'),Larghezza:field('larghezza'),'Profondità':field('profondita'),Permessi:field('permessi'),Investimento:field('investimento'),Note:field('idea')}
+   return {Nome:field('nome'),Cognome:field('cognome'),Cellulare:field('telefono'),email:field('email'),Comune:field('comune'),CAP:field('cap'),Progetto:service,Larghezza:field('larghezza'),Lunghezza:field('lunghezza'),'Profondità':field('profondita'),Permessi:field('permessi'),Investimento:field('investimento')||'Non indicato',Note:field('idea')}
  }
  f.addEventListener('input',()=>track('quote_start'),{once:true})
  const validate=()=>{
    const text=phone.value.trim()
-   phone.setCustomValidity(!text||(/^\+?[\d() .\/-]+$/.test(text)&&/^\d{6,15}$/.test(text.replace(/\D/g,'')))?'':'Controlla il numero di telefono.')
+   const numero=text.replace(/[\s()./-]/g,'').replace(/^00/,'+')
+   const italiano=numero.replace(/^\+39/,'')
+   const valido=/^\+?[0-9\s()./-]+$/.test(text)&&(
+     numero.startsWith('+')&&!numero.startsWith('+39')
+       ? /^\+[1-9]\d{6,14}$/.test(numero)
+       : /^3\d{8,9}$/.test(italiano)
+   )
+   phone.setCustomValidity(!text||valido?'':'Controlla il numero di cellulare. Per un numero estero, includi il prefisso internazionale.')
  }
  phone.addEventListener('input',validate)
  f.addEventListener('input',()=>{copy.textContent='Copia la richiesta'})
@@ -351,6 +358,14 @@
 })()
 
 ;(function interazioni(richieste){
+ // Navigazione diretta sul clic normale. Il link nativo resta disponibile senza JS e con i tasti modificatori.
+ const profilo=document.querySelector('footer a[data-event="instagram_click"]')
+ profilo?.addEventListener('click',event=>{
+   if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return
+   if(profilo.protocol!=='https:')return
+   location.assign(profilo.href)
+   event.preventDefault()
+ })
  const menu=document.querySelector('#menu')
  const subs=[...menu.querySelectorAll('details.sub')]
  for(const el of subs)el.addEventListener('toggle',()=>{if(el.open)for(const other of subs)if(other!==el)other.open=false})
