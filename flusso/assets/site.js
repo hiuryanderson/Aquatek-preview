@@ -111,7 +111,7 @@
    if(film.getAttribute('src'))return
    film.muted=true
    film.preload='auto'
-   film.src=film.dataset.folder+(portrait.matches?'verticale':'panorama')+'.mp4?m=6'
+   film.src=film.dataset.folder+(portrait.matches?'verticale':'panorama')+'.mp4?m='+film.dataset.versione
  }
  function draw(){
    const time=pending??film.currentTime
